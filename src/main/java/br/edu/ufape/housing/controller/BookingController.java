@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
+import br.edu.ufape.housing.model.User;
 import br.edu.ufape.housing.dto.BookingDTO;
 import br.edu.ufape.housing.model.Booking;
 import br.edu.ufape.housing.service.BookingService;
@@ -22,8 +24,13 @@ public class BookingController {
     private BookingService bookingService;
 
     @PostMapping("/create")
-    public ResponseEntity<Booking> createBooking(@Valid @RequestBody BookingDTO bookingDTO) {
-        Booking savedBooking = bookingService.createBooking(bookingDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedBooking);
+    public ResponseEntity<Booking> createBooking(
+        @Valid @RequestBody BookingDTO bookingDTO,
+        @AuthenticationPrincipal User user) {
+        Booking savedBooking =
+            bookingService.createBooking(bookingDTO, user);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(savedBooking);
     }
 }

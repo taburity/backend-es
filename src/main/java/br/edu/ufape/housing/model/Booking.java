@@ -36,6 +36,10 @@ public class Booking {
     @NotNull(message = "A data de check-out é obrigatória")
     private LocalDate checkOutDate;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
     public Booking() {
     }
 
@@ -76,6 +80,14 @@ public class Booking {
 
     public void setCheckOutDate(LocalDate checkOutDate) {
         this.checkOutDate = checkOutDate;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     @Override

@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import br.edu.ufape.housing.dto.BookingDTO;
 import br.edu.ufape.housing.model.Booking;
+import br.edu.ufape.housing.model.User;
 import br.edu.ufape.housing.repository.BookingRepository;
 
 @Service
@@ -16,11 +17,12 @@ public class BookingService {
     @Autowired 
     private LocationService locationService;
 
-    public Booking createBooking(BookingDTO bookingDTO) {
+    public Booking createBooking(BookingDTO bookingDTO, User user) {
         Booking booking = new Booking();
         booking.setCheckInDate(bookingDTO.getCheckInDate());
         booking.setCheckOutDate(bookingDTO.getCheckOutDate());
-        booking.setLocation(locationService.findByID(bookingDTO.getIdLocation())); 
+        booking.setLocation(locationService.findByID(bookingDTO.getIdLocation()));
+        booking.setUser(user); 
         return bookingRepository.save(booking);
     }
 }
