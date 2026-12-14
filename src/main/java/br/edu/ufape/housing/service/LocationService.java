@@ -17,6 +17,11 @@ public class LocationService {
     @Autowired
     private LocationRepository locationRepository;
 
+
+    public List<Location> getAllLocations() {
+        return locationRepository.findAll();
+    }
+
     public Location createLocation(LocationDTO locationDTO) {
         Location entity = new Location();
         this.updateLocationProperties(locationDTO, entity); 

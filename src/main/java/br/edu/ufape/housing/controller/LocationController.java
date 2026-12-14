@@ -29,6 +29,11 @@ public class LocationController {
     @Autowired
     private LocationService locationService;
     
+    @GetMapping
+    public List<Location> getAllLocations() {
+        return locationService.getAllLocations();
+    }
+
     @GetMapping("/get/{idLocation}")
     public Location getLocationDetails(@PathVariable Long idLocation) {
         return locationService.getLocationDetails(idLocation);
